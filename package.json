@@ -1,0 +1,29 @@
+{
+  "name": "aura-schedule",
+  "version": "1.0.0",
+  "description": "Premium glassmorphic appointment slot-booking portal with real-time Supabase cloud synchronization, automated email/SMS dispatches, ICS calendar integrations, customer portals, and a dual-engine AI Booking Assistant.",
+  "main": "index.html",
+  "scripts": {
+    "start": "browser-sync start --server --files \"*.html, css/*.css, js/*.js\"",
+    "dev": "browser-sync start --server --files \"*.html, css/*.css, js/*.js\"",
+    "serve": "npx -y http-server -p 8080"
+  },
+  "keywords": [
+    "appointment-scheduler",
+    "supabase",
+    "booking-app",
+    "glassmorphism",
+    "ai-assistant",
+    "real-time",
+    "emailjs",
+    "browser-sync"
+  ],
+  "author": "Aura Schedule Team",
+  "license": "MIT",
+  "devDependencies": {
+    "browser-sync": "^3.0.3"
+  },
+  "dependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

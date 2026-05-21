@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="light">
+
+<!-- Premium Background Glow Blobs -->
+<div class="bg-glow-blob blob-1"></div>
+<div class="bg-glow-blob blob-2"></div>
+
+<div class="app-container">
+
+  <!-- Premium Glass Navbar -->
+  <div class="glass-navbar fade-in">
+    <div class="navbar-brand">
+      <span class="brand-logo">✨</span>
+      <div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <h1 class="brand-title">Aura Schedule</h1>
+          <span class="premium-v2-badge">v2.0 SaaS</span>
+        </div>
+        <span class="brand-badge">Premium Scheduler</span>
+      </div>
+    </div>
+    <div class="header-controls">
+      <span id="cloudStatusBadge" class="cloud-status-badge offline" title="Cloud Sync Status">Offline</span>
+      <button id="customerHubToggle" class="customer-hub-toggle" title="My Bookings Portal">📅 My Bookings</button>
+      <button id="themeToggle" class="theme-toggle">🌙</button>
+    </div>
+  </div>
+
+  <!-- Hero Intro Section -->
+  <div class="hero-intro fade-in">
+    <h2>Book an Appointment</h2>
+    <p>Select an available date on the calendar below, then choose your preferred time block.</p>
+  </div>
+
+  <!-- Split Grid Layout Wrapper -->
+  <div class="booking-split-wrapper fade-in">
+    
+    <!-- Left Pane: Premium Calendar Widget -->
+    <div class="card calendar-card">
+      <div class="calendar-header">
+        <button id="prevMonth" class="calendar-nav-btn">◀</button>
+        <h3 id="currentMonthYear">May 2026</h3>
+        <button id="nextMonth" class="calendar-nav-btn">▶</button>
+      </div>
+      <div class="calendar-weekdays">
+        <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+      </div>
+      <div class="calendar-days" id="calendarDays"></div>
+      <input type="hidden" id="selectedDate" />
+    </div>
+
+    <!-- Right Pane: Available Slots Panel -->
+    <div class="card slots-panel-card">
+      <h2 class="section-title">🕒 Available Slots</h2>
+      <div id="slots" class="slots-container-grid"></div>
+      <div id="noSlots" class="no-slots-alert hidden">
+        <span class="alert-icon">📅</span>
+        <p>No available slots scheduled for this date. Please choose another day.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Step 3: Premium Glass Booking Modal -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content glass-modal">
+      <div class="modal-header">
+        <span class="modal-logo-badge">📅</span>
+        <h3>Complete Your Booking</h3>
+        <p>Please enter your contact details to reserve this slot.</p>
+      </div>
+      <div class="modal-form-body">
+        <div class="input-group">
+          <span class="input-icon">👤</span>
+          <input type="text" id="customerName" placeholder="Your Name" required />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">📞</span>
+          <input type="text" id="customerPhone" placeholder="Phone Number (Optional)" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">✉️</span>
+          <input type="email" id="customerEmail" placeholder="Email Address (Optional)" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">💼</span>
+          <select id="bookingService" required style="margin: 0;">
+            <option value="" disabled selected>Select a Service</option>
+            <option value="Strategy Consultation">Strategy Consultation 💼</option>
+            <option value="Technical System Audit">Technical System Audit 🛠️</option>
+            <option value="UI/UX Design Review">UI/UX Design Review 🎨</option>
+            <option value="Premium 1-on-1 Support">Premium 1-on-1 Support 📞</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="confirmBooking" class="btn-confirm">Confirm Appointment</button>
+        <button id="cancelBooking" class="btn-cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 3.5: Calendar Success Overlay -->
+  <div id="calendarSuccessOverlay" class="modal hidden">
+    <div class="modal-content success-popup-content">
+      <div class="success-icon-wrapper">
+        <div class="success-checkmark">✓</div>
+      </div>
+      <h3>Booking Confirmed!</h3>
+      <p id="successCardDetails">Your appointment has been successfully scheduled.</p>
+      
+      <div class="calendar-options-grid">
+        <a id="googleCalLink" href="#" target="_blank" class="calendar-btn google-btn">
+          <span class="btn-icon">📅</span> Google Calendar
+        </a>
+        <a id="outlookCalLink" href="#" target="_blank" class="calendar-btn outlook-btn">
+          <span class="btn-icon">📧</span> Outlook Calendar
+        </a>
+        <button id="downloadIcsBtn" class="calendar-btn ics-btn">
+          <span class="btn-icon">💾</span> Download .ics File
+        </button>
+      </div>
+      
+      <button id="closeSuccessOverlayBtn" class="close-success-btn">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Step 4: Toast -->
+  <div id="toast" class="toast hidden">Your appointment is confirmed!</div>
+
+  <!-- Step 5: Customer Hub Left Drawer -->
+  <div id="customerHubDrawer" class="customer-hub-drawer">
+    <div class="hub-header">
+      <div class="hub-header-info">
+        <span class="hub-avatar">📅</span>
+        <div>
+          <h4 class="hub-title">My Bookings Portal</h4>
+          <p class="hub-subtitle">Manage your active appointments</p>
+        </div>
+      </div>
+      <button class="hub-close" id="customerHubClose">❌</button>
+    </div>
+    
+    <div class="hub-body">
+      <!-- Search Section -->
+      <div class="hub-search-box">
+        <label for="hubSearchPhone">Enter Phone Number</label>
+        <div class="hub-search-row">
+          <input type="text" id="hubSearchPhone" placeholder="e.g. 555-1234" />
+          <button id="hubSearchBtn">🔍 Search</button>
+        </div>
+      </div>
+
+      <!-- Results Container -->
+      <div class="hub-results-container" id="hubResultsContainer">
+        <p class="hub-empty-msg">Enter your phone number above to search your active appointments.</p>
+      </div>
+
+      <!-- ⭐ Customer Feedback & Review System -->
+      <div class="hub-feedback-box">
+        <h4 class="hub-feedback-title">⭐ Leave a Review</h4>
+        <p class="hub-feedback-subtitle">Share your booking experience with us!</p>
+        
+        <div class="hub-rating-stars" id="hubRatingStars">
+          <span class="star-rating" data-rating="5">★</span>
+          <span class="star-rating" data-rating="4">★</span>
+          <span class="star-rating" data-rating="3">★</span>
+          <span class="star-rating" data-rating="2">★</span>
+          <span class="star-rating" data-rating="1">★</span>
+        </div>
+        
+        <input type="text" id="feedbackName" placeholder="Your Name" style="margin: 6px 0 8px 0; max-width: 100%; box-sizing: border-box;" />
+        <textarea id="feedbackComment" rows="2" placeholder="Write a short comment..." style="width: 100%; max-width: 100%; padding: 10px; border-radius: 8px; font-family: inherit; font-size: 13px; margin-bottom: 10px; border: 1px solid var(--border-light); box-sizing: border-box; resize: none;"></textarea>
+        
+        <button id="submitFeedbackBtn" style="width: 100%; padding: 10px; font-size: 13px; margin: 0;">Submit Review</button>
+      </div>
+    </div>
+
+    <!-- Nested Reschedule Section (collapsible overlay) -->
+    <div id="hubRescheduleOverlay" class="hub-reschedule-overlay hidden">
+      <div class="hub-reschedule-header">
+        <h5>🔄 Select New Date & Time</h5>
+        <button id="hubRescheduleClose">✕</button>
+      </div>
+      <div class="hub-reschedule-body">
+        <div class="hub-reschedule-calendar-info">
+          <p>Please select a vacant slot below to transfer your appointment.</p>
+        </div>
+        <div class="hub-reschedule-slots" id="hubRescheduleSlots">
+          <!-- Vacant slots will be injected dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/booking.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/ai.js"></script>
+</body>
+</html>
