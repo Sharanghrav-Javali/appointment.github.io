@@ -10,216 +10,237 @@
 
 <div class="app-container">
 
-  <div class="header">
-    <h1 class="app-title">Admin Dashboard</h1>
+  <!-- Premium Glass Navbar -->
+  <div class="glass-navbar fade-in">
+    <div class="navbar-brand">
+      <span class="brand-logo">🛠️</span>
+      <div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <h1 class="brand-title">Admin Dashboard</h1>
+          <span class="premium-v2-badge">v2.0 SaaS</span>
+        </div>
+        <span class="brand-badge">Aura Schedule Control Panel</span>
+      </div>
+    </div>
     <div class="header-controls" style="display: flex; gap: 8px; align-items: center;">
       <span id="cloudStatusBadge" class="cloud-status-badge offline" title="Cloud Sync Status">Offline</span>
       <button id="themeToggle" class="theme-toggle">🌙</button>
     </div>
   </div>
 
-  <!-- Slot Form -->
-  <div class="card admin-card" id="addSlotCard">
-    <h2>Add New Slot</h2>
-    <input type="date" id="dateInput" />
-    <input type="time" id="timeInput" />
-    <button onclick="addSlot()">Add Slot</button>
-  </div>
-
-  <!-- Bulk Slot Form (Premium Collapsible) -->
-  <div class="card admin-card collapsible-card" id="bulkScheduleCard">
-    <div class="collapsible-header" onclick="toggleBulkForm()">
-      <h2>✨ Bulk Recurring Scheduler</h2>
-      <span class="chevron" id="bulkChevron">▼</span>
-    </div>
-    <div class="collapsible-content hidden" id="bulkContent">
-      <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
-        <div>
-          <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 4px;">Date Range</label>
-          <div style="display: flex; gap: 10px;">
-            <input type="date" id="bulkStartDate" style="max-width: 100%; margin: 0;" />
-            <input type="date" id="bulkEndDate" style="max-width: 100%; margin: 0;" />
-          </div>
-        </div>
-        <div>
-          <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 6px;">Select Days of Week</label>
-          <div class="weekday-selector">
-            <label class="weekday-chip"><input type="checkbox" value="1" />Mon</label>
-            <label class="weekday-chip"><input type="checkbox" value="2" />Tue</label>
-            <label class="weekday-chip"><input type="checkbox" value="3" />Wed</label>
-            <label class="weekday-chip"><input type="checkbox" value="4" />Thu</label>
-            <label class="weekday-chip"><input type="checkbox" value="5" />Fri</label>
-            <label class="weekday-chip"><input type="checkbox" value="6" />Sat</label>
-            <label class="weekday-chip"><input type="checkbox" value="0" />Sun</label>
-          </div>
-        </div>
-        <div>
-          <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 4px;">Times (comma separated, e.g. 09:00, 13:00, 17:00)</label>
-          <input type="text" id="bulkTimesInput" placeholder="09:00, 13:00, 17:00" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
-        </div>
-        <button onclick="addSlotsBulk()" style="margin-top: 6px;">Generate Slots</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Notification Configuration Hub (Premium Collapsible) -->
-  <div class="card admin-card collapsible-card" id="notifHubCard">
-    <div class="collapsible-header" onclick="toggleNotificationHub()">
-      <h2>🔔 Notification Settings Hub</h2>
-      <span class="chevron" id="notifChevron">▼</span>
-    </div>
-    <div class="collapsible-content hidden" id="notifContent">
-      <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
-        
-        <!-- Master Toggles -->
-        <div style="display: flex; gap: 20px; border-bottom: 1px dashed var(--border-light); padding-bottom: 10px;">
-          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; cursor: pointer;">
-            <input type="checkbox" id="emailEnabled" style="width: auto; margin: 0;" /> Enable Email Alerts
-          </label>
-          <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; cursor: pointer;">
-            <input type="checkbox" id="smsEnabled" style="width: auto; margin: 0;" /> Enable SMS Alerts
-          </label>
-        </div>
-
-        <!-- EmailJS Form Settings -->
-        <div id="emailSettingsFields" style="display: flex; flex-direction: column; gap: 10px;">
-          <strong style="font-size: 13px; color: var(--primary);">📧 EmailJS (Client-Side Email)</strong>
-          <div>
-            <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">EmailJS Service ID</label>
-            <input type="text" id="emailjsServiceId" placeholder="e.g. service_xxxxxxx" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
-          </div>
-          <div>
-            <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">EmailJS Template ID</label>
-            <input type="text" id="emailjsTemplateId" placeholder="e.g. template_xxxxxxx" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
-          </div>
-          <div>
-            <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">EmailJS Public Key</label>
-            <input type="text" id="emailjsPublicKey" placeholder="e.g. public_xxxxxxx" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
-          </div>
-          <div>
-            <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">Admin Alert Email</label>
-            <input type="email" id="adminEmail" placeholder="admin@example.com (Receives copy of bookings)" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
-          </div>
-        </div>
-
-        <!-- SMS Webhook Form Settings -->
-        <div id="smsSettingsFields" style="display: flex; flex-direction: column; gap: 10px; border-top: 1px dashed var(--border-light); padding-top: 10px;">
-          <strong style="font-size: 13px; color: var(--accent);">💬 Twilio / Webhook Gateway</strong>
-          <div>
-            <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">SMS Dispatch Webhook URL</label>
-            <input type="url" id="smsWebhookUrl" placeholder="https://api.example.com/sms-webhook" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
-          </div>
-        </div>
-
-        <button onclick="saveNotificationSettingsForm()" style="margin-top: 6px;">Save Notification Configuration</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Cloud Database Sync Console (Premium Collapsible) -->
-  <div class="card admin-card collapsible-card" id="cloudSyncCard">
-    <div class="collapsible-header" onclick="toggleCloudSyncConsole()">
-      <h2>✨ Cloud Database Sync Console</h2>
-      <span class="chevron" id="cloudChevron">▼</span>
-    </div>
-    <div class="collapsible-content hidden" id="cloudContent">
-      <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
-        <p style="margin: 0; font-size: 11px; color: #64748b;">
-          Connect your free Supabase instance for real-time live synchronization across browsers and devices.
-        </p>
-        
-        <div>
-          <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">Supabase URL</label>
-          <input type="text" id="supabaseUrlInput" placeholder="https://xxxxxxxxxxxxxxxxxxxx.supabase.co" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
-        </div>
-        
-        <div>
-          <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">Supabase Anonymous Key</label>
-          <input type="password" id="supabaseKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." style="max-width: 100%; margin: 0; box-sizing: border-box;" />
-        </div>
-        
-        <div style="display: flex; gap: 8px; margin-top: 6px;">
-          <button onclick="saveCloudConnectionForm()" style="flex: 1; margin: 0;">Save Connection</button>
-          <button id="supabasePushBtn" onclick="pushLocalSlotsToCloud()" class="btn-push-cloud" style="flex: 1; margin: 0; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white;">🚀 Migrate to Cloud</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Stats (Visual Analytics) -->
-  <div class="card admin-card stats-card" id="analyticsCard">
-    <h2>📊 Booking Velocity &amp; Analytics</h2>
+  <!-- Admin Dashboard Layout Grid -->
+  <div class="admin-dashboard-grid fade-in">
     
-    <!-- Large Stat Capsules Grid -->
-    <div class="analytics-grid">
-      <div class="stat-capsule total">
-        <span class="stat-num" id="totalSlots">0</span>
-        <span class="stat-tag">Total Slots</span>
+    <!-- Left Column: Operations & Analytics -->
+    <div class="admin-main-col">
+      <!-- Slot Form -->
+      <div class="card admin-card" id="addSlotCard">
+        <h2>Add New Slot</h2>
+        <input type="date" id="dateInput" />
+        <input type="time" id="timeInput" />
+        <button onclick="addSlot()">Add Slot</button>
       </div>
-      <div class="stat-capsule booked">
-        <span class="stat-num" id="bookedSlots">0</span>
-        <span class="stat-tag">Booked</span>
-      </div>
-      <div class="stat-capsule available">
-        <span class="stat-num" id="availableSlots">0</span>
-        <span class="stat-tag">Available</span>
-      </div>
-    </div>
 
-    <!-- SVG Occupancy Circular Gauge -->
-    <div class="chart-flexbox">
-      <div class="gauge-container">
-        <svg class="radial-gauge" viewBox="0 0 100 100">
-          <circle class="gauge-bg" cx="50" cy="50" r="40" />
-          <circle class="gauge-progress" id="radialProgress" cx="50" cy="50" r="40" />
-          <text class="gauge-percentage" id="radialPercentage" x="50" y="55">0%</text>
-        </svg>
+      <!-- Bulk Slot Form (Premium Collapsible) -->
+      <div class="card admin-card collapsible-card" id="bulkScheduleCard">
+        <div class="collapsible-header" onclick="toggleBulkForm()">
+          <h2>✨ Bulk Recurring Scheduler</h2>
+          <span class="chevron" id="bulkChevron">▼</span>
+        </div>
+        <div class="collapsible-content hidden" id="bulkContent">
+          <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+            <div>
+              <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 4px;">Date Range</label>
+              <div style="display: flex; gap: 10px;">
+                <input type="date" id="bulkStartDate" style="max-width: 100%; margin: 0;" />
+                <input type="date" id="bulkEndDate" style="max-width: 100%; margin: 0;" />
+              </div>
+            </div>
+            <div>
+              <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 6px;">Select Days of Week</label>
+              <div class="weekday-selector">
+                <label class="weekday-chip"><input type="checkbox" value="1" />Mon</label>
+                <label class="weekday-chip"><input type="checkbox" value="2" />Tue</label>
+                <label class="weekday-chip"><input type="checkbox" value="3" />Wed</label>
+                <label class="weekday-chip"><input type="checkbox" value="4" />Thu</label>
+                <label class="weekday-chip"><input type="checkbox" value="5" />Fri</label>
+                <label class="weekday-chip"><input type="checkbox" value="6" />Sat</label>
+                <label class="weekday-chip"><input type="checkbox" value="0" />Sun</label>
+              </div>
+            </div>
+            <div>
+              <label style="font-size: 13px; font-weight: bold; display: block; margin-bottom: 4px;">Times (comma separated, e.g. 09:00, 13:00, 17:00)</label>
+              <input type="text" id="bulkTimesInput" placeholder="09:00, 13:00, 17:00" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
+            </div>
+            <button onclick="addSlotsBulk()" style="margin-top: 6px;">Generate Slots</button>
+          </div>
+        </div>
       </div>
-      <div class="gauge-details">
-        <strong style="font-size: 14px; display: block; margin-bottom: 4px;">Schedule Occupancy Rate</strong>
-        <span id="gaugeStatusText" class="gauge-status-badge badge-neutral">No slots scheduled</span>
-        <p id="gaugeAnalysisMsg" style="font-size: 12px; color: #64748b; margin: 6px 0 0; line-height: 1.4;">Add date time slots to view live operational efficiency.</p>
-      </div>
-    </div>
 
-    <!-- SaaS Service Insights Widget -->
-    <div class="service-analytics-container">
-      <h3 style="font-size: 14px; margin-top: 0; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
-        <span>💼</span> SaaS Service Popularity Insights
-      </h3>
-      <div id="serviceAnalyticsBars" style="display: flex; flex-direction: column; gap: 10px;">
-        <!-- Service progress rows will be injected here dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- ⭐ Customer Reviews & Feedback Logs (Collapsible Card) -->
-  <div class="card admin-card collapsible-card" id="reviewsCard">
-    <div class="collapsible-header" onclick="toggleReviewsFeed()">
-      <h2>⭐ Customer Reviews &amp; Feedback</h2>
-      <div style="display: flex; align-items: center; gap: 8px;">
-        <span class="average-rating-badge" id="avgRatingBadge">0.0 ★</span>
-        <span class="chevron" id="reviewsChevron">▼</span>
-      </div>
-    </div>
-    <div class="collapsible-content hidden" id="reviewsContent">
-      <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
-        <p style="margin: 0; font-size: 11px; color: #64748b;" id="reviewsStatsText">
-          Loading client testimonials...
-        </p>
+      <!-- Stats (Visual Analytics) -->
+      <div class="card admin-card stats-card" id="analyticsCard">
+        <h2>📊 Booking Velocity &amp; Analytics</h2>
         
-        <!-- Feedback list -->
-        <div class="reviews-feed-list" id="reviewsFeedList" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
-          <!-- Dynamically populated review cards -->
+        <!-- Large Stat Capsules Grid -->
+        <div class="analytics-grid">
+          <div class="stat-capsule total">
+            <span class="stat-num" id="totalSlots">0</span>
+            <span class="stat-tag">Total Slots</span>
+          </div>
+          <div class="stat-capsule booked">
+            <span class="stat-num" id="bookedSlots">0</span>
+            <span class="stat-tag">Booked</span>
+          </div>
+          <div class="stat-capsule available">
+            <span class="stat-num" id="availableSlots">0</span>
+            <span class="stat-tag">Available</span>
+          </div>
+        </div>
+
+        <!-- SVG Occupancy Circular Gauge -->
+        <div class="chart-flexbox">
+          <div class="gauge-container">
+            <svg class="radial-gauge" viewBox="0 0 100 100">
+              <circle class="gauge-bg" cx="50" cy="50" r="40" />
+              <circle class="gauge-progress" id="radialProgress" cx="50" cy="50" r="40" />
+              <text class="gauge-percentage" id="radialPercentage" x="50" y="55">0%</text>
+            </svg>
+          </div>
+          <div class="gauge-details">
+            <strong style="font-size: 14px; display: block; margin-bottom: 4px;">Schedule Occupancy Rate</strong>
+            <span id="gaugeStatusText" class="gauge-status-badge badge-neutral">No slots scheduled</span>
+            <p id="gaugeAnalysisMsg" style="font-size: 12px; color: #64748b; margin: 6px 0 0; line-height: 1.4;">Add date time slots to view live operational efficiency.</p>
+          </div>
+        </div>
+
+        <!-- SaaS Service Insights Widget -->
+        <div class="service-analytics-container">
+          <h3 style="font-size: 14px; margin-top: 0; margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+            <span>💼</span> SaaS Service Popularity Insights
+          </h3>
+          <div id="serviceAnalyticsBars" style="display: flex; flex-direction: column; gap: 10px;">
+            <!-- Service progress rows will be injected here dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ⭐ Customer Reviews & Feedback Logs (Collapsible Card) -->
+      <div class="card admin-card collapsible-card" id="reviewsCard">
+        <div class="collapsible-header" onclick="toggleReviewsFeed()">
+          <h2>⭐ Customer Reviews &amp; Feedback</h2>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span class="average-rating-badge" id="avgRatingBadge">0.0 ★</span>
+            <span class="chevron" id="reviewsChevron">▼</span>
+          </div>
+        </div>
+        <div class="collapsible-content hidden" id="reviewsContent">
+          <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+            <p style="margin: 0; font-size: 11px; color: #64748b;" id="reviewsStatsText">
+              Loading client testimonials...
+            </p>
+            
+            <!-- Feedback list -->
+            <div class="reviews-feed-list" id="reviewsFeedList" style="max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;">
+              <!-- Dynamically populated review cards -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slot List -->
+      <div class="card admin-card" id="allSlotsCard">
+        <h2>All Slots</h2>
+        <ul id="slotList"></ul>
+      </div>
+    </div>
+
+    <!-- Right Column: Settings & Sync Configuration -->
+    <div class="admin-sidebar-col">
+      <!-- Cloud Database Sync Console (Premium Collapsible) -->
+      <div class="card admin-card collapsible-card" id="cloudSyncCard">
+        <div class="collapsible-header" onclick="toggleCloudSyncConsole()">
+          <h2>✨ Cloud Database Sync Console</h2>
+          <span class="chevron" id="cloudChevron">▼</span>
+        </div>
+        <div class="collapsible-content hidden" id="cloudContent">
+          <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+            <p style="margin: 0; font-size: 11px; color: #64748b;">
+              Connect your free Supabase instance for real-time live synchronization across browsers and devices.
+            </p>
+            
+            <div>
+              <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">Supabase URL</label>
+              <input type="text" id="supabaseUrlInput" placeholder="https://xxxxxxxxxxxxxxxxxxxx.supabase.co" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
+            </div>
+            
+            <div>
+              <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">Supabase Anonymous Key</label>
+              <input type="password" id="supabaseKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." style="max-width: 100%; margin: 0; box-sizing: border-box;" />
+            </div>
+            
+            <div style="display: flex; gap: 8px; margin-top: 6px;">
+              <button onclick="saveCloudConnectionForm()" style="flex: 1; margin: 0;">Save Connection</button>
+              <button id="supabasePushBtn" onclick="pushLocalSlotsToCloud()" class="btn-push-cloud" style="flex: 1; margin: 0; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white;">🚀 Migrate to Cloud</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notification Configuration Hub (Premium Collapsible) -->
+      <div class="card admin-card collapsible-card" id="notifHubCard">
+        <div class="collapsible-header" onclick="toggleNotificationHub()">
+          <h2>🔔 Notification Settings Hub</h2>
+          <span class="chevron" id="notifChevron">▼</span>
+        </div>
+        <div class="collapsible-content hidden" id="notifContent">
+          <div style="text-align: left; display: flex; flex-direction: column; gap: 12px; margin-top: 10px;">
+            
+            <!-- Master Toggles -->
+            <div style="display: flex; gap: 20px; border-bottom: 1px dashed var(--border-light); padding-bottom: 10px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; cursor: pointer;">
+                <input type="checkbox" id="emailEnabled" style="width: auto; margin: 0;" /> Enable Email Alerts
+              </label>
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; cursor: pointer;">
+                <input type="checkbox" id="smsEnabled" style="width: auto; margin: 0;" /> Enable SMS Alerts
+              </label>
+            </div>
+
+            <!-- EmailJS Form Settings -->
+            <div id="emailSettingsFields" style="display: flex; flex-direction: column; gap: 10px;">
+              <strong style="font-size: 13px; color: var(--primary);">📧 EmailJS (Client-Side Email)</strong>
+              <div>
+                <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">EmailJS Service ID</label>
+                <input type="text" id="emailjsServiceId" placeholder="e.g. service_xxxxxxx" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
+              </div>
+              <div>
+                <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">EmailJS Template ID</label>
+                <input type="text" id="emailjsTemplateId" placeholder="e.g. template_xxxxxxx" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
+              </div>
+              <div>
+                <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">EmailJS Public Key</label>
+                <input type="text" id="emailjsPublicKey" placeholder="e.g. public_xxxxxxx" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
+              </div>
+              <div>
+                <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">Admin Alert Email</label>
+                <input type="email" id="adminEmail" placeholder="admin@example.com (Receives copy of bookings)" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
+              </div>
+            </div>
+
+            <!-- SMS Webhook Form Settings -->
+            <div id="smsSettingsFields" style="display: flex; flex-direction: column; gap: 10px; border-top: 1px dashed var(--border-light); padding-top: 10px;">
+              <strong style="font-size: 13px; color: var(--accent);">💬 Twilio / Webhook Gateway</strong>
+              <div>
+                <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 2px;">SMS Dispatch Webhook URL</label>
+                <input type="url" id="smsWebhookUrl" placeholder="https://api.example.com/sms-webhook" style="max-width: 100%; margin: 0; box-sizing: border-box;" />
+              </div>
+            </div>
+
+            <button onclick="saveNotificationSettingsForm()" style="margin-top: 6px;">Save Notification Configuration</button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Slot List -->
-  <div class="card admin-card" id="allSlotsCard">
-    <h2>All Slots</h2>
-    <ul id="slotList"></ul>
   </div>
 
   <!-- Step 5: Admin Rescheduling Modal -->
